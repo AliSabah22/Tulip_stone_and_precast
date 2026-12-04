@@ -4,7 +4,6 @@ import Hero from '../components/Hero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import CTASection from '../components/CTASection.astro';
 
-import { cityList } from '../data/locations.js';
 const categories = [
   {
     id: 'residential',
@@ -14,7 +13,7 @@ const categories = [
     features: [
       'Front porch systems and platforms',
       'Garden walls and retaining walls',
-      'Architectural steps and landings',
+      { text: 'Architectural steps and landings', href: '/precast/concrete-steps/' },
       'Decorative column bases and pier caps',
       'Custom exterior accent elements',
     ],
@@ -30,7 +29,7 @@ const categories = [
     description: 'Scale, precision, and engineering-grade performance for commercial and industrial construction. Our capabilities span architectural facade elements, building entrance systems, large-format platforms, structural components, and custom precast elements — coordinated with your structural engineer and architect.',
     features: [
       'Architectural facade panels and cladding',
-      'Commercial entrance systems and steps',
+      { text: 'Commercial entrance systems and steps', href: '/precast/concrete-steps/' },
       'Large-format steps, platforms, and plazas',
       'Structural precast components',
       'High-load capacity specifications',
@@ -54,20 +53,20 @@ const processSteps = [
 ---
 
 <BaseLayout
-  title="Precast Concrete Fabrication | GTA | Tulip Precast"
-  description={`Custom precast concrete in ${cityList()}, ON. Residential, commercial, and industrial elements to specification. Serving the GTA. Ontario Made.`}
+  title="Custom Precast Concrete Products | Ontario Made | Tulip"
+  description="Custom precast concrete made in our Mississauga shop: steps, lintels, sills, caps and entrance systems, cast to your drawings. Ontario Made."
   pageClass="page-precast"
 >
 
   <Hero
     eyebrow="CONCRETE PRECAST · CUSTOM FABRICATION · BRAMPTON, ON"
-    headline="Concrete Precast."
+    headline="Custom Precast Concrete."
     headlineItalic="Precision Built."
     subheading="Custom precast concrete elements for residential, commercial, and industrial projects. Fabricated in Ontario. Delivered across Canada & USA."
     primaryCTA="REQUEST A QUOTE"
-    primaryCTAHref="/contact"
+    primaryCTAHref="/contact/"
     secondaryCTA="VIEW PORTFOLIO"
-    secondaryCTAHref="/portfolio?filter=precast"
+    secondaryCTAHref="/portfolio/?filter=precast"
     size="short"
     backgroundGradient="var(--grad-product)"
     imageSrc="/pictures/lifestyle.jpg"
@@ -78,7 +77,9 @@ const processSteps = [
   <div class="precast-content">
     <div class="container">
 
-      <p class="precast-blog-note">Deciding between precast and natural stone? <a href="/blog/precast-vs-limestone-cladding-ontario">Read our precast vs. limestone comparison →</a></p>
+      <p class="precast-blog-note">Building in Toronto? See <a href="/precast-concrete-toronto/">precast concrete for Toronto projects</a>. Replacing an entrance? See our <a href="/precast/concrete-steps/">precast concrete steps</a>.</p>
+
+      <p class="precast-blog-note">Deciding between precast and natural stone? <a href="/blog/precast-vs-limestone-cladding-ontario/">Read our precast vs. limestone comparison →</a></p>
 
       {categories.map((cat, i) => (
         <section id={cat.id} class="precast-section reveal" aria-label={cat.title}>
@@ -109,7 +110,7 @@ const processSteps = [
                 {cat.features.map((f) => (
                   <li class="precast-feature-item">
                     <span class="feature-mark" aria-hidden="true">—</span>
-                    <span>{f}</span>
+                    {typeof f === 'string' ? <span>{f}</span> : <span><a class="precast-feature-link" href={f.href}>{f.text}</a></span>}
                   </li>
                 ))}
               </ul>
@@ -117,7 +118,7 @@ const processSteps = [
                 <div class="precast-custom-cta">
                   <span class="precast-custom-cta-label">We Can Make What You Want</span>
                   <p class="precast-custom-cta-body">Have a unique design in mind? Bring us any idea — sketch, photo, or drawing — and we'll fabricate it exactly to your specification.</p>
-                  <a href="/contact?product=custom-residential" class="btn btn-outlined-dark btn-magnetic">
+                  <a href="/contact/?product=custom-residential" class="btn btn-outlined-dark btn-magnetic">
                     Tell Us About Your Project
                   </a>
                 </div>
@@ -125,7 +126,7 @@ const processSteps = [
               {cat.comingSoon ? (
                 <span class="btn btn-primary" style="opacity:0.5;cursor:default;pointer-events:none;letter-spacing:var(--ls-wider);">Coming Soon</span>
               ) : (
-                <a href={`/contact?product=${cat.id}-precast`} class="btn btn-primary btn-magnetic">
+                <a href={`/contact/?product=${cat.id}-precast`} class="btn btn-primary btn-magnetic">
                   Request a Quote for {cat.title}
                 </a>
               )}
@@ -259,7 +260,7 @@ const processSteps = [
 
       <div class="precast-other-services">
         <span class="precast-other-services-label">Building in Toronto?</span>
-        <a href="/precast-concrete-toronto">See our dedicated Precast Concrete in Toronto page</a>
+        <a href="/precast-concrete-toronto/">See our dedicated Precast Concrete in Toronto page</a>
       </div>
 
       <!-- Process section -->
@@ -291,7 +292,7 @@ const processSteps = [
     headline="Need a precast estimate?"
     subheading="Submit your drawings or project details and our team will prepare a comprehensive quotation."
     buttonText="REQUEST A QUOTE"
-    buttonHref="/contact"
+    buttonHref="/contact/"
   />
 
 </BaseLayout>
@@ -411,6 +412,15 @@ const processSteps = [
     flex-direction: column;
     gap: var(--space-xs);
   }
+
+  .precast-feature-link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--warm-sand);
+    text-underline-offset: 3px;
+    transition: color 200ms ease;
+  }
+  .precast-feature-link:hover { color: var(--warm-sand); }
 
   .precast-feature-item {
     display: flex;
@@ -881,7 +891,7 @@ const processSteps = [
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.tulipstone.ca" },
-    { "@type": "ListItem", "position": 2, "name": "Precast Products", "item": "https://www.tulipstone.ca/precast" }
+    { "@type": "ListItem", "position": 2, "name": "Precast Products", "item": "https://www.tulipstone.ca/precast/" }
   ]
 }
 </script>

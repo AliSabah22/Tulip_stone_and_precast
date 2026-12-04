@@ -11,13 +11,38 @@
 
 # ── Redirect rules ──────────────────────────────────────────────────────────
 
-# Strip trailing slashes for canonical URLs (except root)
+# Canonical host: apex -> www, and the old tulipprecast.com domain -> new.
+# Host-based rules go first (first match wins). The old-domain rules only
+# take effect if tulipprecast.com is attached to this Netlify site as a
+# domain alias. Netlify "Pretty URLs" (Site configuration > Build & deploy >
+# Post processing) must stay ON: it 301s /path to /path/ for directory output.
+[[redirects]]
+  from = "https://tulipstone.ca/*"
+  to = "https://www.tulipstone.ca/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://tulipprecast.com/*"
+  to = "https://www.tulipstone.ca/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.tulipprecast.com/*"
+  to = "https://www.tulipstone.ca/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/index.html"
   to = "/"
   status = 301
   force = true
 
+# Legacy rule (strips a trailing slash). It is not forced, so it never
+# overrides an existing /path/index.html: the canonical form of every page
+# now HAS a trailing slash (astro.config.mjs trailingSlash: 'always').
 [[redirects]]
   from = "/*/"
   to = "/:splat"

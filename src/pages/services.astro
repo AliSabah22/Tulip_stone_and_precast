@@ -4,7 +4,6 @@ import Hero from '../components/Hero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import CTASection from '../components/CTASection.astro';
 
-import { cityList } from '../data/locations.js';
 const services = [
   {
     id: 'landscaping',
@@ -68,9 +67,9 @@ const services = [
     badge: 'Architectural Material',
     subtag: 'GFRC',
     primaryCTA: 'Learn About GFRC',
-    primaryCTAHref: '/gfrc',
+    primaryCTAHref: '/gfrc/',
     secondaryCTA: 'Request a Quote',
-    secondaryCTAHref: '/contact?service=gfrc',
+    secondaryCTAHref: '/contact/?service=gfrc',
     features: ['Up to 75% lighter than precast', 'Complex forms and deep relief', 'Facades, walls, fireplaces & more', 'Ontario Made fabrication'],
   },
   {
@@ -85,8 +84,8 @@ const services = [
 ---
 
 <BaseLayout
-  title={`Stone Fabrication Services | ${cityList()} | Tulip`}
-  description={`Stone fabrication services in ${cityList()}, ON — GFRC, landscaping, fireplace design, 3D wall art, and sculpturing. GTA's premium limestone fabricator.`}
+  title="Stone & Precast Services: Design to Delivery | Tulip"
+  description="Design services, landscaping, pool and spa limestone, fireplaces, GFRC and sculpture across the GTA. From first sketch to delivery. Request a quote."
   pageClass="page-services"
 >
 
@@ -96,9 +95,9 @@ const services = [
     headlineItalic="Complete Design Services."
     subheading="Landscaping, fireplace design, sculptures, and full design services — every element of your outdoor environment, considered."
     primaryCTA="REQUEST A CONSULTATION"
-    primaryCTAHref="/contact"
+    primaryCTAHref="/contact/"
     secondaryCTA="VIEW PORTFOLIO"
-    secondaryCTAHref="/portfolio"
+    secondaryCTAHref="/portfolio/"
     size="short"
     backgroundGradient="var(--grad-garden)"
     imageSrc="/pictures/stone%20texture%202.jpg"
@@ -197,7 +196,7 @@ const services = [
                   )}
                 </div>
               ) : (
-                <a href={`/contact?service=${service.id}`} class="btn btn-outlined-dark btn-sm">
+                <a href={`/contact/?service=${service.id}`} class="btn btn-outlined-dark btn-sm">
                   Request {service.title}
                 </a>
               )}
@@ -213,7 +212,7 @@ const services = [
     headline="A project beyond stone?"
     subheading="Our team handles the full scope — from design through delivery. Let's talk about your vision."
     buttonText="START A CONVERSATION"
-    buttonHref="/contact"
+    buttonHref="/contact/"
   />
 
 </BaseLayout>
@@ -508,7 +507,7 @@ const services = [
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.tulipstone.ca" },
-    { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.tulipstone.ca/services" }
+    { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.tulipstone.ca/services/" }
   ]
 }
 </script>

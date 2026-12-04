@@ -4,6 +4,9 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://www.tulipstone.ca',
   output: 'static',
+  // One URL per page: always trailing slash (matches canonicals and the sitemap).
+  trailingSlash: 'always',
+  build: { format: 'directory' },
   integrations: [
     sitemap({
       changefreq: 'weekly',
@@ -18,7 +21,8 @@ export default defineConfig({
           url === 'https://www.tulipstone.ca/limestone' ||
           url.startsWith('https://www.tulipstone.ca/limestone/') ||
           url === 'https://www.tulipstone.ca/gfrc' ||
-          url === 'https://www.tulipstone.ca/precast'
+          url === 'https://www.tulipstone.ca/precast' ||
+          url.startsWith('https://www.tulipstone.ca/precast/')
         ) {
           return { ...item, priority: 0.9, changefreq: 'weekly' };
         }

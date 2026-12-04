@@ -1,0 +1,727 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import CTASection from '../../components/CTASection.astro';
+import { company } from '../../data/locations.js';
+
+const title = 'Precast Concrete Steps Toronto & GTA | Tulip Stone';
+const description =
+  'Custom precast concrete steps, landings, and entrance platforms for Toronto and GTA homes and commercial buildings. Made in Mississauga. Request a quote.';
+
+// TODO(Amin): replace with a real photo of precast steps. This image shows a
+// stone-clad entrance with steps; it is the closest existing photo.
+const heroImage = '/pictures/Residential.jpg';
+const heroAlt =
+  'Entrance steps and landing at a stone-clad doorway — precast concrete steps made to measure by Tulip Limestone · Precast, Mississauga';
+
+// All URLs are built from Astro.site so they match the canonical.
+const origin = Astro.site!.origin;
+const pageUrl = new URL('/precast/concrete-steps/', Astro.site).href;
+const precastUrl = new URL('/precast/', Astro.site).href;
+
+// Visible FAQ and FAQPage schema are generated from this one array.
+const faqs = [
+  {
+    q: 'Are precast concrete steps better than poured concrete steps?',
+    a: 'For most entrance replacements, precast offers more consistent quality because the steps are cast and cured in a controlled facility instead of on site, and they install much faster. Poured concrete can suit very irregular or unusually large entrances, but for standard residential and many commercial entrances precast is the quicker, more predictable option.',
+  },
+  {
+    q: 'How long do precast concrete steps last?',
+    a: 'Properly made and installed precast concrete steps are designed to last for decades. Longevity depends heavily on a well-prepared, well-drained base underneath and on limiting harsh de-icing salts in winter.',
+  },
+  {
+    q: 'Can you make precast steps to my exact measurements?',
+    a: 'Yes. Tulip fabricates precast concrete steps to your entrance’s measurements, including the number of risers, tread depth, width, and landings. Send us measurements or photos with a tape measure in frame to start a quote.',
+  },
+  {
+    // TODO(Amin): confirm whether Tulip installs or supplies-only, and adjust
+    // this answer and "How it works" step 04 accordingly before launch.
+    q: 'Do you serve Toronto and the rest of the GTA?',
+    a: 'Yes. Our fabrication shop is in Mississauga, and we deliver precast concrete steps across Toronto, Mississauga, Brampton, Oakville, Vaughan, Markham, and the surrounding GTA.',
+  },
+  {
+    q: 'Can precast steps be paired with limestone?',
+    a: 'Yes. Because Tulip fabricates both precast concrete and Indiana Limestone, steps can be coordinated with limestone pier caps, wall caps, or entrance details so the whole entrance is matched.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: origin },
+    { '@type': 'ListItem', position: 2, name: 'Precast', item: precastUrl },
+    { '@type': 'ListItem', position: 3, name: 'Concrete Steps', item: pageUrl },
+  ],
+};
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Precast Concrete Steps',
+  serviceType: 'Precast concrete steps fabrication',
+  url: pageUrl,
+  provider: { '@type': 'LocalBusiness', name: company.name, url: origin },
+  areaServed: [
+    'Toronto', 'Mississauga', 'Brampton', 'Oakville', 'Vaughan', 'Markham',
+    'Greater Toronto Area',
+  ],
+};
+
+const combinedSchema = JSON.stringify([faqSchema, breadcrumbSchema, serviceSchema]);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pageClass="page-precast-steps"
+  solidNav={true}
+  ogImage={heroImage}
+  additionalSchema={combinedSchema}
+>
+
+  <Hero
+    size="xs"
+    imageSrc={heroImage}
+    imageAlt={heroAlt}
+    eyebrow="PRECAST CONCRETE · STEPS · ONTARIO MADE"
+    headline="Precast Concrete Steps"
+    headlineItalic="for Toronto & the GTA."
+    primaryCTA="REQUEST A QUOTE"
+    primaryCTAHref="/contact/?product=steps"
+    secondaryCTA="VIEW PRECAST PRODUCTS"
+    secondaryCTAHref="/precast/"
+  />
+
+  <section class="plp-intro" aria-label="Precast concrete steps overview">
+    <div class="plp-intro-container">
+      <div class="plp-intro-content">
+        <span class="label-section">Precast Concrete · Steps</span>
+        <h2 class="plp-intro-headline">Entrance steps, cast to fit your doorway.</h2>
+        <span class="plp-intro-rule draw-line" aria-hidden="true"></span>
+        <p class="plp-intro-body">Precast concrete steps are one of the fastest and most durable ways to replace a worn or crumbling entrance. Instead of forming and pouring concrete on site — and waiting for it to cure in Ontario weather — precast steps are cast in a controlled shop environment, cured properly, and delivered ready to set in place.</p>
+        <p class="plp-intro-body">At {company.name} in Mississauga, we fabricate precast concrete steps and entrance platforms for homeowners, builders, and commercial properties across Toronto and the Greater Toronto Area. Every set is made to your measurements, so the rise, run, and width fit your entrance instead of forcing your entrance to fit a stock size.</p>
+      </div>
+      <div class="plp-intro-facts">
+        <div class="plp-fact">
+          <span class="plp-fact-val">Custom</span>
+          <span class="plp-fact-lbl">Made to your entrance measurements</span>
+        </div>
+        <div class="plp-fact">
+          <span class="plp-fact-val">Shop-cured</span>
+          <span class="plp-fact-lbl">Cast and cured in a controlled facility</span>
+        </div>
+        <div class="plp-fact">
+          <span class="plp-fact-val">GTA</span>
+          <span class="plp-fact-lbl">Residential and commercial delivery</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plp-materials" aria-label="Why choose precast steps">
+    <div class="plp-materials-container">
+      <span class="label-section">Why Precast Steps</span>
+      <h2 class="plp-materials-title">Why choose precast over poured-in-place?</h2>
+      <div class="plp-materials-grid">
+        <div class="plp-material-card">
+          <h3 class="plp-material-name">Faster on site.</h3>
+          <p class="plp-material-desc">Steps arrive finished. Installation is typically a fraction of the time of forming, pouring, and curing on site.</p>
+        </div>
+        <div class="plp-material-card">
+          <h3 class="plp-material-name">Consistent quality.</h3>
+          <p class="plp-material-desc">Casting and curing happen indoors, not at the mercy of the weather on pour day — a major factor in how concrete holds up to freeze-thaw.</p>
+        </div>
+        <div class="plp-material-card">
+          <h3 class="plp-material-name">Built for Ontario winters.</h3>
+          <p class="plp-material-desc">Properly cured precast concrete is dense and durable, which helps it resist the freeze-thaw cycles and de-icing salt that break down entrances.</p>
+        </div>
+        <div class="plp-material-card">
+          <h3 class="plp-material-name">Made to fit.</h3>
+          <p class="plp-material-desc">Sized to your measurements, with options for landings and platforms, not just individual treads.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plp-use" aria-label="Where precast steps are used">
+    <div class="plp-use-container">
+      <span class="label-section">Where They're Used</span>
+      <h2 class="plp-use-title">Residential and commercial entrances.</h2>
+      <div class="plp-use-grid">
+        <div class="plp-material-card">
+          <h3 class="plp-material-name">Residential</h3>
+          <p class="plp-material-desc">Front and side entrances, porch replacements, basement walkouts, and landings for new builds and renovations.</p>
+        </div>
+        <div class="plp-material-card">
+          <h3 class="plp-material-name">Commercial</h3>
+          <p class="plp-material-desc">Building entrances, platforms, and large-format steps produced to drawings, with shop drawings coordinated with your contractor or engineer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plp-install" aria-label="How precast steps are made and delivered">
+    <div class="plp-install-container">
+      <span class="label-section">How It Works</span>
+      <h2 class="plp-install-title">From measurement to installed steps.</h2>
+      <div class="plp-install-steps">
+        <div class="plp-install-step">
+          <span class="plp-install-num">01</span>
+          <h3 class="plp-install-step-title">Measure &amp; Quote</h3>
+          <p class="plp-install-step-body">Send us the entrance measurements (or a photo with a tape measure in frame) and we'll confirm sizing and quote.</p>
+        </div>
+        <div class="plp-install-step">
+          <span class="plp-install-num">02</span>
+          <h3 class="plp-install-step-title">Shop Drawings</h3>
+          <p class="plp-install-step-body">For custom and commercial work we prepare drawings for approval before anything is cast.</p>
+        </div>
+        <div class="plp-install-step">
+          <span class="plp-install-num">03</span>
+          <h3 class="plp-install-step-title">Cast &amp; Cure</h3>
+          <p class="plp-install-step-body">Steps are cast and cured in our Mississauga facility.</p>
+        </div>
+        <div class="plp-install-step">
+          <span class="plp-install-num">04</span>
+          <!-- TODO(Amin): confirm whether Tulip installs or supplies-only, and
+               adjust this step and FAQ Q4 wording accordingly before launch. -->
+          <h3 class="plp-install-step-title">Delivery &amp; Setting</h3>
+          <p class="plp-install-step-body">Finished steps are delivered and set on a prepared, compacted base.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plp-materials plp-options" aria-label="Finishes and configurations">
+    <div class="plp-materials-container">
+      <span class="label-section">Finishes &amp; Configurations</span>
+      <h2 class="plp-materials-title">Surface and layout, specified to fit.</h2>
+      <p class="plp-materials-intro">Steps are available as individual sets or as complete entrance systems with landings and platforms, in the same finishes we offer across our precast range.</p>
+      <div class="plp-materials-grid">
+        <div class="plp-material-card">
+          <h3 class="plp-material-name">Smooth Form Finish</h3>
+          <p class="plp-material-desc">The standard finish — a clean, uniform surface straight from the form. The most economical option.</p>
+        </div>
+        <div class="plp-material-card">
+          <h3 class="plp-material-name">Exposed Aggregate</h3>
+          <p class="plp-material-desc">Decorative stone aggregate revealed at the surface — adds texture, visual interest, and slip resistance on steps and treads.</p>
+        </div>
+        <div class="plp-material-card">
+          <h3 class="plp-material-name">Acid-Etched Finish</h3>
+          <p class="plp-material-desc">A subtler surface texture than exposed aggregate — a refined matte finish suited to formal residential and commercial applications.</p>
+        </div>
+        <div class="plp-material-card">
+          <h3 class="plp-material-name">Integral Colour</h3>
+          <p class="plp-material-desc">Pigment mixed through the full depth of the concrete — not a surface coating — so colour does not chip, peel, or fade with weathering.</p>
+        </div>
+      </div>
+      <a href="/precast/#specs" class="plp-materials-link">See typical precast dimensions and specifications →</a>
+    </div>
+  </section>
+
+  <section class="plp-faq" aria-label="Frequently asked questions">
+    <div class="plp-faq-container">
+      <span class="label-section">Common Questions</span>
+      <h2 class="plp-faq-title">Frequently Asked Questions</h2>
+      <div class="plp-faq-list">
+        {faqs.map((f) => (
+          <details class="plp-faq-item">
+            <summary class="plp-faq-question">{f.q}</summary>
+            <div class="plp-faq-answer"><p>{f.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="plp-related" aria-label="Related products">
+    <div class="plp-related-container">
+      <span class="label-section">Related Products</span>
+      <div class="plp-related-grid">
+        <a href="/precast/" class="plp-related-tile">
+          <span class="plp-related-name">Custom Precast Concrete</span>
+          <span class="plp-related-arrow">→</span>
+        </a>
+        <a href="/precast-concrete-toronto/" class="plp-related-tile">
+          <span class="plp-related-name">Precast Concrete in Toronto</span>
+          <span class="plp-related-arrow">→</span>
+        </a>
+        <a href="/limestone/" class="plp-related-tile plp-related-tile--all">
+          <span class="plp-related-name">Indiana Limestone Products</span>
+          <span class="plp-related-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    headline="Need new front steps?"
+    subheading="Send us your measurements or a photo of the entrance. We'll quote it within one business day."
+    buttonText="REQUEST A QUOTE"
+    buttonHref="/contact/?product=steps"
+    background="sage"
+  />
+
+</BaseLayout>
+
+<style>
+
+  .label-section {
+    font-family: var(--font-sans);
+    font-size: var(--text-label);
+    font-weight: 400;
+    letter-spacing: var(--ls-wider);
+    text-transform: uppercase;
+    color: var(--warm-sand);
+    display: block;
+    margin-bottom: var(--space-sm);
+  }
+
+  /* ── Intro ───────────────────────────────────────────────── */
+
+  .plp-intro {
+    background: var(--sand-pale);
+    padding: var(--space-3xl) 0;
+    border-bottom: 1px solid var(--sand-light);
+  }
+
+  .plp-intro-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--content-padding);
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: var(--space-3xl);
+    align-items: start;
+  }
+
+  .plp-intro-headline {
+    font-family: var(--font-serif);
+    font-size: var(--text-display);
+    font-weight: 300;
+    color: var(--stone-dark);
+    line-height: var(--lh-heading);
+    letter-spacing: var(--ls-tight);
+    margin: var(--space-xs) 0 var(--space-sm);
+  }
+
+  .plp-intro-rule {
+    display: block;
+    height: 1px;
+    background: var(--sand-light);
+    width: 60px;
+    margin-bottom: var(--space-lg);
+    transform-origin: left center;
+  }
+
+  .plp-intro-body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    font-weight: 300;
+    color: var(--stone-mid);
+    line-height: var(--lh-body);
+    max-width: 62ch;
+    margin-bottom: var(--space-md);
+  }
+
+  /* ── Fact pills ───────────────────────────────────────────── */
+
+  .plp-intro-facts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding-top: var(--space-md);
+  }
+
+  .plp-fact {
+    background: var(--white-warm);
+    border: 1px solid var(--cream-dark);
+    border-left: 3px solid var(--warm-sand);
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .plp-fact-val {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 300;
+    color: var(--stone-dark);
+    line-height: 1;
+  }
+
+  .plp-fact-lbl {
+    font-family: var(--font-sans);
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: var(--ls-wider);
+    text-transform: uppercase;
+    color: var(--stone-light);
+  }
+
+  /* ── Installation process ───────────────────────────────────── */
+
+  .plp-install {
+    background: var(--limestone-cream);
+    padding: var(--space-3xl) 0;
+    border-top: 1px solid var(--cream-dark);
+  }
+
+  .plp-install-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--content-padding);
+  }
+
+  .plp-install-title {
+    font-family: var(--font-serif);
+    font-size: var(--text-display);
+    font-weight: 300;
+    color: var(--stone-dark);
+    margin: var(--space-xs) 0 var(--space-xl);
+    line-height: var(--lh-heading);
+  }
+
+  .plp-install-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .plp-install-step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--sand-light);
+  }
+
+  .plp-install-num {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 300;
+    color: var(--warm-sand);
+    line-height: 1;
+    letter-spacing: var(--ls-tight);
+  }
+
+  .plp-install-step-title {
+    font-family: var(--font-sans);
+    font-size: var(--text-label);
+    font-weight: 400;
+    letter-spacing: var(--ls-widest);
+    text-transform: uppercase;
+    color: var(--stone-dark);
+  }
+
+  .plp-install-step-body {
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+    font-weight: 300;
+    line-height: var(--lh-body);
+    color: var(--stone-mid);
+    max-width: none;
+  }
+
+  /* ── Materials & finishes ────────────────────────────────────── */
+
+  .plp-materials {
+    background: var(--sand-pale);
+    padding: var(--space-3xl) 0;
+    border-top: 1px solid var(--sand-light);
+  }
+
+  .plp-materials-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--content-padding);
+  }
+
+  .plp-materials-title {
+    font-family: var(--font-serif);
+    font-size: var(--text-display);
+    font-weight: 300;
+    color: var(--stone-dark);
+    margin: var(--space-xs) 0 var(--space-sm);
+    line-height: var(--lh-heading);
+  }
+
+  .plp-materials-intro {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    font-weight: 300;
+    color: var(--stone-mid);
+    line-height: var(--lh-body);
+    max-width: 62ch;
+    margin-bottom: var(--space-xl);
+  }
+
+  .plp-materials-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+  }
+
+  .plp-material-card {
+    background: var(--white-warm);
+    border: 1px solid var(--cream-dark);
+    border-left: 3px solid var(--warm-sand);
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .plp-material-name {
+    font-family: var(--font-serif);
+    font-size: var(--text-subtitle);
+    font-weight: 400;
+    color: var(--stone-dark);
+    line-height: var(--lh-heading);
+  }
+
+  .plp-material-desc {
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+    font-weight: 300;
+    color: var(--stone-mid);
+    line-height: var(--lh-body);
+    max-width: none;
+  }
+
+  .plp-materials-link {
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+    font-weight: 400;
+    color: var(--warm-sand);
+    transition: color 200ms ease;
+  }
+
+  .plp-materials-link:hover {
+    color: var(--stone-dark);
+  }
+
+  /* ── Where they're used ───────────────────────────────────── */
+
+  .plp-use {
+    background: var(--sand-pale);
+    padding: var(--space-3xl) 0;
+    border-top: 1px solid var(--sand-light);
+  }
+
+  .plp-use-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--content-padding);
+  }
+
+  .plp-use-title {
+    font-family: var(--font-serif);
+    font-size: var(--text-display);
+    font-weight: 300;
+    color: var(--stone-dark);
+    margin: var(--space-xs) 0 var(--space-xl);
+    line-height: var(--lh-heading);
+  }
+
+  .plp-use-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+
+  /* ── FAQ ──────────────────────────────────────────────────── */
+
+  .plp-faq {
+    background: var(--limestone-cream);
+    padding: var(--space-3xl) 0;
+    border-top: 1px solid var(--cream-dark);
+  }
+
+  .plp-faq-container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 var(--content-padding);
+  }
+
+  .plp-faq-title {
+    font-family: var(--font-serif);
+    font-size: var(--text-display);
+    font-weight: 300;
+    color: var(--stone-dark);
+    margin: var(--space-xs) 0 var(--space-xl);
+    line-height: var(--lh-heading);
+  }
+
+  .plp-faq-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--cream-dark);
+  }
+
+  .plp-faq-item {
+    border-bottom: 1px solid var(--cream-dark);
+  }
+
+  .plp-faq-item[open] {
+    background: var(--white-warm);
+  }
+
+  .plp-faq-question {
+    font-family: var(--font-serif);
+    font-size: var(--text-subtitle);
+    font-weight: 400;
+    color: var(--stone-dark);
+    padding: var(--space-lg) 0;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+    transition: color 200ms ease;
+  }
+
+  .plp-faq-question::-webkit-details-marker { display: none; }
+
+  .plp-faq-question::after {
+    content: '+';
+    font-family: var(--font-sans);
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--warm-sand);
+    flex-shrink: 0;
+    transition: transform 300ms ease;
+    line-height: 1;
+  }
+
+  .plp-faq-item[open] .plp-faq-question::after {
+    transform: rotate(45deg);
+  }
+
+  .plp-faq-question:hover { color: var(--warm-sand); }
+
+  .plp-faq-answer {
+    padding: 0 0 var(--space-lg);
+  }
+
+  .plp-faq-answer p {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    font-weight: 300;
+    color: var(--stone-mid);
+    line-height: var(--lh-body);
+    max-width: none;
+    margin: 0;
+  }
+
+  /* ── Related products ─────────────────────────────────────── */
+
+  .plp-related {
+    background: var(--sand-pale);
+    padding: var(--space-2xl) 0;
+    border-top: 1px solid var(--sand-light);
+    border-bottom: 1px solid var(--sand-light);
+  }
+
+  .plp-related-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--content-padding);
+  }
+
+  .plp-related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+  }
+
+  .plp-related-tile {
+    background: var(--white-warm);
+    border: 1px solid var(--cream-dark);
+    padding: var(--space-lg) var(--space-xl);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    text-decoration: none;
+    transition:
+      border-color 200ms ease,
+      transform 200ms ease;
+  }
+
+  .plp-related-tile:hover {
+    border-color: var(--warm-sand);
+    transform: translateY(-2px);
+  }
+
+  .plp-related-tile--all {
+    background: var(--stone-dark);
+    border-color: var(--stone-dark);
+  }
+
+  .plp-related-tile--all .plp-related-name {
+    color: var(--white-warm);
+  }
+
+  .plp-related-tile--all .plp-related-arrow {
+    color: var(--warm-sand);
+  }
+
+  .plp-related-name {
+    font-family: var(--font-serif);
+    font-size: var(--text-subtitle);
+    font-weight: 400;
+    color: var(--stone-dark);
+    line-height: var(--lh-heading);
+  }
+
+  .plp-related-arrow {
+    font-size: var(--text-body);
+    color: var(--warm-sand);
+    flex-shrink: 0;
+    transition: transform 200ms ease;
+  }
+
+  .plp-related-tile:hover .plp-related-arrow {
+    transform: translateX(4px);
+  }
+
+  /* ── Responsive ───────────────────────────────────────────── */
+
+  @media (max-width: 1024px) {
+    .plp-intro-container {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+    .plp-intro-facts {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    .plp-fact { flex: 1; min-width: 160px; }
+    .plp-install-steps { grid-template-columns: repeat(2, 1fr); }
+    .plp-materials-grid { grid-template-columns: repeat(2, 1fr); }
+    .plp-use-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 640px) {
+    .plp-related-grid { grid-template-columns: 1fr; }
+    .plp-intro-facts  { flex-direction: column; }
+    .plp-install-steps { grid-template-columns: 1fr; }
+    .plp-materials-grid { grid-template-columns: 1fr; }
+  }
+
+</style>

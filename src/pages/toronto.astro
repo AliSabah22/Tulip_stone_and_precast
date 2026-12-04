@@ -62,7 +62,7 @@ const localBizSchema = JSON.stringify({
   "@type": "LocalBusiness",
   "name": "Tulip Limestone · Precast",
   "description": "Indiana Limestone fabrication for Toronto residential and commercial projects, delivered from our Mississauga shop.",
-  "url": "https://www.tulipstone.ca/toronto",
+  "url": "https://www.tulipstone.ca/toronto/",
   "telephone": "+1-647-534-7755",
   "email": "office@tulipprecast.com",
   "address": postalAddressSchema(primaryLocation),
@@ -78,7 +78,7 @@ const breadcrumbSchema = JSON.stringify({
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.tulipstone.ca" },
-    { "@type": "ListItem", "position": 2, "name": "Toronto", "item": "https://www.tulipstone.ca/toronto" }
+    { "@type": "ListItem", "position": 2, "name": "Toronto", "item": "https://www.tulipstone.ca/toronto/" }
   ]
 });
 
@@ -105,9 +105,9 @@ const combinedSchema = JSON.stringify([
     headline="Indiana Limestone"
     headlineItalic="for Toronto."
     primaryCTA="REQUEST A QUOTE"
-    primaryCTAHref="/contact?location=toronto"
+    primaryCTAHref="/contact/?location=toronto"
     secondaryCTA="VIEW PORTFOLIO"
-    secondaryCTAHref="/portfolio"
+    secondaryCTAHref="/portfolio/"
   />
 
   <section class="geo-intro" aria-label="Toronto limestone services">
@@ -142,34 +142,39 @@ const combinedSchema = JSON.stringify([
       <h2 class="geo-products-title">Products for every Toronto project.</h2>
       <p class="geo-products-intro">From heritage restoration to new-build facades, delivered from our Mississauga shop.</p>
       <div class="geo-products-grid">
-        <a href="/limestone/columns" class="geo-product-tile">
+        <a href="/limestone/columns/" class="geo-product-tile">
           <span class="geo-product-name">Columns</span>
           <span class="geo-product-desc">Five classical orders, handcrafted to specification.</span>
           <span class="geo-product-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="/limestone/veneers" class="geo-product-tile">
+        <a href="/limestone/veneers/" class="geo-product-tile">
           <span class="geo-product-name">Veneers</span>
           <span class="geo-product-desc">Full bed and thin bed veneer in six styles.</span>
           <span class="geo-product-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="/limestone/sills" class="geo-product-tile">
+        <a href="/limestone/sills/" class="geo-product-tile">
           <span class="geo-product-name">Sills</span>
           <span class="geo-product-desc">Slip and lug sills in standard and custom profiles.</span>
           <span class="geo-product-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="/limestone/carving" class="geo-product-tile">
+        <a href="/limestone/carving/" class="geo-product-tile">
           <span class="geo-product-name">Custom Carving</span>
           <span class="geo-product-desc">Hand-carved ornament and architectural detail.</span>
           <span class="geo-product-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="/limestone/banding" class="geo-product-tile">
+        <a href="/limestone/banding/" class="geo-product-tile">
           <span class="geo-product-name">Banding</span>
           <span class="geo-product-desc">Horizontal string courses in seven profiles.</span>
           <span class="geo-product-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="/gfrc" class="geo-product-tile">
+        <a href="/gfrc/" class="geo-product-tile">
           <span class="geo-product-name">GFRC Panels</span>
           <span class="geo-product-desc">Lightweight architectural panels, up to 75% lighter than precast.</span>
+          <span class="geo-product-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="/precast/concrete-steps/" class="geo-product-tile">
+          <span class="geo-product-name">Precast Steps</span>
+          <span class="geo-product-desc">Custom precast concrete steps and landings, made to your measurements.</span>
           <span class="geo-product-arrow" aria-hidden="true">→</span>
         </a>
       </div>
@@ -242,23 +247,23 @@ const combinedSchema = JSON.stringify([
     headline="Building in Toronto?"
     subheading="Send us your drawings or specifications. Our team will respond within one business day."
     buttonText="REQUEST A QUOTE"
-    buttonHref="/contact?location=toronto"
+    buttonHref="/contact/?location=toronto"
     background="sage"
   />
 
   <div class="geo-other-areas">
     <span class="geo-other-label">Also serving</span>
-    <a href="/brampton">Brampton</a> ·
-    <a href="/mississauga">Mississauga</a> ·
-    <a href="/oakville">Oakville</a> ·
-    <a href="/montreal">Montreal</a> ·
-    <a href="/vancouver">Vancouver</a>
+    <a href="/brampton/">Brampton</a> ·
+    <a href="/mississauga/">Mississauga</a> ·
+    <a href="/oakville/">Oakville</a> ·
+    <a href="/montreal/">Montreal</a> ·
+    <a href="/vancouver/">Vancouver</a>
   </div>
 
   <div class="geo-other-areas">
     <span class="geo-other-label">Looking for a specific trade?</span>
-    <a href="/limestone-masonry-toronto">Limestone Masonry in Toronto</a> ·
-    <a href="/precast-concrete-toronto">Precast Concrete in Toronto</a>
+    <a href="/limestone-masonry-toronto/">Limestone Masonry in Toronto</a> ·
+    <a href="/precast-concrete-toronto/">Precast Concrete in Toronto</a>
   </div>
 
 </BaseLayout>

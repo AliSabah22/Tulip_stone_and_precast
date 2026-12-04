@@ -48,7 +48,7 @@ const breadcrumbSchema = JSON.stringify({
     headline="Tulip Precast"
     headlineItalic={`in ${loc.city}.`}
     primaryCTA="REQUEST A QUOTE"
-    primaryCTAHref={`/contact?location=${loc.id}`}
+    primaryCTAHref={`/contact/?location=${loc.id}`}
     secondaryCTA="GET DIRECTIONS"
     secondaryCTAHref={directionsUrl(loc)}
   />
@@ -128,7 +128,7 @@ const breadcrumbSchema = JSON.stringify({
     headline={`Planning a project near ${loc.city}?`}
     subheading="Send us your drawings or describe what you need. We'll respond within one business day."
     buttonText="REQUEST A QUOTE"
-    buttonHref={`/contact?location=${loc.id}`}
+    buttonHref={`/contact/?location=${loc.id}`}
     background="sage"
   />
 

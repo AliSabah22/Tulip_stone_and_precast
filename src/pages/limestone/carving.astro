@@ -49,8 +49,8 @@ const breadcrumbSchema = JSON.stringify({
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.tulipstone.ca" },
-    { "@type": "ListItem", "position": 2, "name": "Limestone Products", "item": "https://www.tulipstone.ca/limestone" },
-    { "@type": "ListItem", "position": 3, "name": "Custom Limestone Carving", "item": "https://www.tulipstone.ca/limestone/carving" }
+    { "@type": "ListItem", "position": 2, "name": "Limestone Products", "item": "https://www.tulipstone.ca/limestone/" },
+    { "@type": "ListItem", "position": 3, "name": "Custom Limestone Carving", "item": "https://www.tulipstone.ca/limestone/carving/" }
   ]
 });
 
@@ -76,9 +76,9 @@ const combinedSchema = JSON.stringify([
     headline="Limestone Carving."
     headlineItalic="Detail That Endures."
     primaryCTA="REQUEST A COMMISSION"
-    primaryCTAHref="/contact?product=carving"
+    primaryCTAHref="/contact/?product=carving"
     secondaryCTA="VIEW ALL LIMESTONE"
-    secondaryCTAHref="/limestone"
+    secondaryCTAHref="/limestone/"
   />
 
   <section class="plp-intro" aria-label="Carving overview">
@@ -149,15 +149,15 @@ const combinedSchema = JSON.stringify([
     <div class="plp-related-container">
       <span class="label-section">Also From Tulip Limestone</span>
       <div class="plp-related-grid">
-        <a href="/limestone/columns" class="plp-related-tile">
+        <a href="/limestone/columns/" class="plp-related-tile">
           <span class="plp-related-name">Limestone Columns</span>
           <span class="plp-related-arrow">→</span>
         </a>
-        <a href="/limestone#fireplaces" class="plp-related-tile">
+        <a href="/limestone/#fireplaces" class="plp-related-tile">
           <span class="plp-related-name">Fireplaces &amp; Sculpturing</span>
           <span class="plp-related-arrow">→</span>
         </a>
-        <a href="/limestone" class="plp-related-tile plp-related-tile--all">
+        <a href="/limestone/" class="plp-related-tile plp-related-tile--all">
           <span class="plp-related-name">All Limestone Products</span>
           <span class="plp-related-arrow">→</span>
         </a>
@@ -169,7 +169,7 @@ const combinedSchema = JSON.stringify([
     headline="Ready to specify Carving?"
     subheading="Send us your drawings and specifications. Our team will respond within one business day."
     buttonText="REQUEST A FREE QUOTE"
-    buttonHref="/contact?product=carving"
+    buttonHref="/contact/?product=carving"
     background="sage"
   />
 

@@ -64,7 +64,7 @@ const localBizSchema = JSON.stringify({
   "@type": "LocalBusiness",
   "name": "Tulip Limestone · Precast",
   "description": "Indiana Limestone and precast concrete fabrication serving Brampton, Ontario from our Mississauga shop. Custom columns, balusters, veneers, sills, and carving.",
-  "url": "https://www.tulipstone.ca/brampton",
+  "url": "https://www.tulipstone.ca/brampton/",
   "telephone": "+1-647-534-7755",
   "email": "office@tulipprecast.com",
   "address": postalAddressSchema(shop),
@@ -80,7 +80,7 @@ const breadcrumbSchema = JSON.stringify({
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.tulipstone.ca" },
-    { "@type": "ListItem", "position": 2, "name": "Brampton", "item": "https://www.tulipstone.ca/brampton" }
+    { "@type": "ListItem", "position": 2, "name": "Brampton", "item": "https://www.tulipstone.ca/brampton/" }
   ]
 });
 
@@ -107,9 +107,9 @@ const combinedSchema = JSON.stringify([
     headline="Limestone Fabrication"
     headlineItalic="for Brampton."
     primaryCTA="REQUEST A QUOTE"
-    primaryCTAHref="/contact?location=brampton"
+    primaryCTAHref="/contact/?location=brampton"
     secondaryCTA="VISIT OUR SHOP"
-    secondaryCTAHref="/contact"
+    secondaryCTAHref="/contact/"
   />
 
   <section class="geo-intro" aria-label="Brampton limestone services">
@@ -144,34 +144,39 @@ const combinedSchema = JSON.stringify([
       <h2 class="geo-products-title">The full product range.</h2>
       <p class="geo-products-intro">Every product we make is available to Brampton projects, delivered from our Mississauga shop.</p>
       <div class="geo-products-grid">
-        <a href="/limestone/columns" class="geo-product-tile">
+        <a href="/limestone/columns/" class="geo-product-tile">
           <span class="geo-product-name">Columns</span>
           <span class="geo-product-desc">Five classical orders, handcrafted to specification.</span>
           <span class="geo-product-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="/limestone/balusters" class="geo-product-tile">
+        <a href="/limestone/balusters/" class="geo-product-tile">
           <span class="geo-product-name">Balusters</span>
           <span class="geo-product-desc">Solid limestone balustrades for terraces and staircases.</span>
           <span class="geo-product-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="/limestone/veneers" class="geo-product-tile">
+        <a href="/limestone/veneers/" class="geo-product-tile">
           <span class="geo-product-name">Veneers</span>
           <span class="geo-product-desc">Full bed and thin bed veneer in six styles.</span>
           <span class="geo-product-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="/limestone/sills" class="geo-product-tile">
+        <a href="/limestone/sills/" class="geo-product-tile">
           <span class="geo-product-name">Sills</span>
           <span class="geo-product-desc">Slip and lug sills in standard and custom profiles.</span>
           <span class="geo-product-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="/limestone/carving" class="geo-product-tile">
+        <a href="/limestone/carving/" class="geo-product-tile">
           <span class="geo-product-name">Custom Carving</span>
           <span class="geo-product-desc">Hand-carved ornament and architectural detail.</span>
           <span class="geo-product-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="/gfrc" class="geo-product-tile">
+        <a href="/gfrc/" class="geo-product-tile">
           <span class="geo-product-name">GFRC Panels</span>
           <span class="geo-product-desc">Lightweight architectural panels, up to 75% lighter than precast.</span>
+          <span class="geo-product-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="/precast/concrete-steps/" class="geo-product-tile">
+          <span class="geo-product-name">Precast Steps</span>
+          <span class="geo-product-desc">Custom precast concrete steps and landings, made to your measurements.</span>
           <span class="geo-product-arrow" aria-hidden="true">→</span>
         </a>
       </div>
@@ -244,22 +249,22 @@ const combinedSchema = JSON.stringify([
     headline="Building in Brampton?"
     subheading="Come see the stone in person, or send us your drawings. We deliver to Brampton from our Mississauga shop."
     buttonText="REQUEST A QUOTE"
-    buttonHref="/contact?location=brampton"
+    buttonHref="/contact/?location=brampton"
     background="sage"
   />
 
   <div class="geo-other-areas">
     <span class="geo-other-label">Also serving</span>
-    <a href="/toronto">Toronto</a> ·
-    <a href="/mississauga">Mississauga</a> ·
-    <a href="/oakville">Oakville</a> ·
-    <a href="/montreal">Montreal</a> ·
-    <a href="/vancouver">Vancouver</a>
+    <a href="/toronto/">Toronto</a> ·
+    <a href="/mississauga/">Mississauga</a> ·
+    <a href="/oakville/">Oakville</a> ·
+    <a href="/montreal/">Montreal</a> ·
+    <a href="/vancouver/">Vancouver</a>
   </div>
 
   <div class="geo-other-areas">
     <span class="geo-other-label">Working with a contractor?</span>
-    <a href="/limestone-contractor-brampton">Limestone Contractor Services in Brampton</a>
+    <a href="/limestone-contractor-brampton/">Limestone Contractor Services in Brampton</a>
   </div>
 
 </BaseLayout>

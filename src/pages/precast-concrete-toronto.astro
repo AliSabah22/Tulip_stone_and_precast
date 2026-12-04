@@ -48,7 +48,7 @@ const localBizSchema = JSON.stringify({
   "@type": "LocalBusiness",
   "name": "Tulip Limestone · Precast",
   "description": "Custom precast concrete fabrication for residential and commercial projects in Toronto, Ontario. Sills, caps, columns, and architectural panels.",
-  "url": "https://www.tulipstone.ca/precast-concrete-toronto",
+  "url": "https://www.tulipstone.ca/precast-concrete-toronto/",
   "telephone": "+1-647-534-7755",
   "email": "office@tulipprecast.com",
   "address": postalAddressSchema(primaryLocation),
@@ -64,7 +64,7 @@ const breadcrumbSchema = JSON.stringify({
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.tulipstone.ca" },
-    { "@type": "ListItem", "position": 2, "name": "Precast Concrete Toronto", "item": "https://www.tulipstone.ca/precast-concrete-toronto" }
+    { "@type": "ListItem", "position": 2, "name": "Precast Concrete Toronto", "item": "https://www.tulipstone.ca/precast-concrete-toronto/" }
   ]
 });
 
@@ -91,9 +91,9 @@ const combinedSchema = JSON.stringify([
     headline="Precast Concrete"
     headlineItalic="in Toronto."
     primaryCTA="REQUEST A PRECAST QUOTE"
-    primaryCTAHref="/contact?location=toronto&service=precast"
+    primaryCTAHref="/contact/?location=toronto&service=precast"
     secondaryCTA="SEE PRECAST CAPABILITIES"
-    secondaryCTAHref="/precast"
+    secondaryCTAHref="/precast/"
   />
 
   <section class="geo-intro" aria-label="Precast concrete services in Toronto">
@@ -103,7 +103,8 @@ const combinedSchema = JSON.stringify([
         <h2 class="geo-intro-headline">Precast concrete fabricated and delivered for Toronto projects.</h2>
         <span class="geo-intro-rule draw-line" aria-hidden="true"></span>
         <p class="geo-intro-body">Tulip Limestone · Precast fabricates custom precast concrete for residential and commercial projects across Toronto — sills, caps, keystones, columns, and architectural panels, cast at our Mississauga shop and delivered directly to your site.</p>
-        <p class="geo-intro-body">Precast gives Toronto projects a lower-cost, shorter-lead-time alternative to natural stone for repetitive trim, with finish options that range from smooth architectural concrete to textures that closely simulate limestone. See our full <a href="/precast">precast concrete capabilities</a> for the complete process, materials, and specifications.</p>
+        <p class="geo-intro-body">Precast gives Toronto projects a lower-cost, shorter-lead-time alternative to natural stone for repetitive trim, with finish options that range from smooth architectural concrete to textures that closely simulate limestone. See our full <a href="/precast/">precast concrete capabilities</a> for the complete process, materials, and specifications.</p>
+        <p class="geo-intro-body">For our full range of precast products, see <a href="/precast/">custom precast concrete</a>. Replacing an entrance? See our <a href="/precast/concrete-steps/">precast concrete steps</a>.</p>
       </div>
       <div class="geo-intro-facts">
         <div class="geo-fact">
@@ -128,32 +129,32 @@ const combinedSchema = JSON.stringify([
       <h2 class="geo-products-title">The precast concrete range.</h2>
       <p class="geo-products-intro">From residential trim to commercial facade panels, cast to specification and finished to match your project.</p>
       <div class="geo-products-grid">
-        <a href="/precast" class="geo-product-tile">
+        <a href="/precast/" class="geo-product-tile">
           <span class="geo-product-name">Sills &amp; Caps</span>
           <span class="geo-product-desc">Window sills, column caps, and pier caps in cast concrete.</span>
           <span class="geo-product-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="/precast" class="geo-product-tile">
+        <a href="/precast/" class="geo-product-tile">
           <span class="geo-product-name">Columns &amp; Keystones</span>
           <span class="geo-product-desc">Classical and custom profiles cast to consistent dimension.</span>
           <span class="geo-product-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="/precast" class="geo-product-tile">
+        <a href="/precast/" class="geo-product-tile">
           <span class="geo-product-name">Architectural Panels</span>
           <span class="geo-product-desc">Facade and entrance panels for commercial and multi-unit builds.</span>
           <span class="geo-product-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="/limestone" class="geo-product-tile">
+        <a href="/limestone/" class="geo-product-tile">
           <span class="geo-product-name">Indiana Limestone</span>
           <span class="geo-product-desc">Natural stone alternative for focal points and entry features.</span>
           <span class="geo-product-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="/gfrc" class="geo-product-tile">
+        <a href="/gfrc/" class="geo-product-tile">
           <span class="geo-product-name">GFRC Panels</span>
           <span class="geo-product-desc">Up to 75% lighter than precast for large facade runs.</span>
           <span class="geo-product-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="/colours" class="geo-product-tile">
+        <a href="/colours/" class="geo-product-tile">
           <span class="geo-product-name">Finish &amp; Colour Options</span>
           <span class="geo-product-desc">Smooth architectural finishes through stone-simulating textures.</span>
           <span class="geo-product-arrow" aria-hidden="true">→</span>
@@ -215,16 +216,16 @@ const combinedSchema = JSON.stringify([
     headline="Specifying precast for a Toronto project?"
     subheading="Send us your drawings or concept. We'll quote the profile, finish, and a delivery plan that fits your site."
     buttonText="REQUEST A PRECAST QUOTE"
-    buttonHref="/contact?location=toronto&service=precast"
+    buttonHref="/contact/?location=toronto&service=precast"
     background="sage"
   />
 
   <div class="geo-other-areas">
     <span class="geo-other-label">Also serving</span>
-    <a href="/toronto">Toronto General</a> ·
-    <a href="/brampton">Brampton</a> ·
-    <a href="/mississauga">Mississauga</a> ·
-    <a href="/oakville">Oakville</a>
+    <a href="/toronto/">Toronto General</a> ·
+    <a href="/brampton/">Brampton</a> ·
+    <a href="/mississauga/">Mississauga</a> ·
+    <a href="/oakville/">Oakville</a>
   </div>
 
 </BaseLayout>

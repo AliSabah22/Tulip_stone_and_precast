@@ -9,14 +9,14 @@ const { solidNav = false } = Astro.props;
 const currentPath = Astro.url.pathname;
 
 const navLinks = [
-  { href: '/limestone', label: 'Limestone' },
-  { href: '/precast',   label: 'Precast' },
-  { href: '/services',  label: 'Services' },
-  { href: '/gfrc',      label: 'GFRC' },
-  { href: '/portfolio', label: 'Portfolio' },
-  { href: '/blog',      label: 'Blog' },
-  { href: '/colours',   label: 'Colours' },
-  { href: '/about',     label: 'About' },
+  { href: '/limestone/', label: 'Limestone' },
+  { href: '/precast/',   label: 'Precast' },
+  { href: '/services/',  label: 'Services' },
+  { href: '/gfrc/',      label: 'GFRC' },
+  { href: '/portfolio/', label: 'Portfolio' },
+  { href: '/blog/',      label: 'Blog' },
+  { href: '/colours/',   label: 'Colours' },
+  { href: '/about/',     label: 'About' },
 ];
 
 function isActive(href: string) {
@@ -47,7 +47,7 @@ function isActive(href: string) {
     </ul>
 
     <!-- Desktop CTA -->
-    <a class="nav-cta" href="/contact">Request a Quote</a>
+    <a class="nav-cta" href="/contact/">Request a Quote</a>
 
     <!-- Hamburger -->
     <button
@@ -78,7 +78,7 @@ function isActive(href: string) {
         {link.label}
       </a>
     ))}
-    <a class="nav-mobile-cta" href="/contact">Request a Quote</a>
+    <a class="nav-mobile-cta" href="/contact/">Request a Quote</a>
     <div class="nav-mobile-contact">
       {locations.map((loc) => (
         <a href={locationPath(loc)}>{loc.city} Location</a>

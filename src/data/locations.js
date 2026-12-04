@@ -111,7 +111,7 @@ export const cityLine = (loc) => `${loc.city}, ${loc.region} ${loc.postalCode}`;
 /** "3130 Universal Drive, Mississauga, ON L4X 2C8" */
 export const fullAddress = (loc) => `${streetLine(loc)}, ${cityLine(loc)}`;
 
-export const locationPath = (loc) => `/locations/${loc.id}`;
+export const locationPath = (loc) => `/locations/${loc.id}/`;
 
 export const locationUrl = (loc) => `${SITE_URL}/locations/${loc.id}/`;
 

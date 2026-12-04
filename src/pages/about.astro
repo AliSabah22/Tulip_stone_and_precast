@@ -4,7 +4,6 @@ import Hero from '../components/Hero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import CTASection from '../components/CTASection.astro';
 
-import { cityList } from '../data/locations.js';
 const pillars = [
   {
     num: '01',
@@ -105,8 +104,8 @@ const deliveryFAQ = JSON.stringify({
 ---
 
 <BaseLayout
-  title="About Tulip Precast | Ontario Made Stone Fabrication"
-  description={`Tulip Precast — premium Indiana Limestone and precast concrete fabrication in ${cityList()}, Ontario. Serving homeowners, architects, and contractors across the GTA.`}
+  title="About Tulip Stone & Precast | Mississauga Stone Fabricators"
+  description="Mississauga fabricator of Indiana Limestone and precast concrete, Ontario Made, with two decades of material knowledge. See how we work and how to order."
   pageClass="page-about"
   additionalSchema={deliveryFAQ}
 >
@@ -117,9 +116,9 @@ const deliveryFAQ = JSON.stringify({
     headlineItalic="Crafted in Ontario."
     subheading="Two decades of Indiana Limestone fabrication and concrete precast — every piece made in Ontario, every specification met with precision."
     primaryCTA="VIEW OUR PRODUCTS"
-    primaryCTAHref="/limestone"
+    primaryCTAHref="/limestone/"
     secondaryCTA="REQUEST A QUOTE"
-    secondaryCTAHref="/contact"
+    secondaryCTAHref="/contact/"
     size="short"
     backgroundGradient="var(--grad-craft)"
     imageSrc="/pictures/masonry%20detail.jpg"
@@ -129,7 +128,7 @@ const deliveryFAQ = JSON.stringify({
   <!-- Section 1: Brand story -->
   <section class="story-section">
     <div class="container story-container">
-      <blockquote class="pull-quote reveal" cite="https://www.tulipstone.ca/about">
+      <blockquote class="pull-quote reveal" cite="https://www.tulipstone.ca/about/">
         "Crafted by Nature. Perfected by Design."
       </blockquote>
 
@@ -265,7 +264,7 @@ const deliveryFAQ = JSON.stringify({
               <span>For replicas: photographs and measurements of the existing piece</span>
             </li>
           </ul>
-          <a href="/contact" class="btn btn-primary btn-magnetic">
+          <a href="/contact/" class="btn btn-primary btn-magnetic">
             Start Your Order
           </a>
         </div>
@@ -336,7 +335,7 @@ const deliveryFAQ = JSON.stringify({
     headline="Ready to work with us?"
     subheading="Send us your project details. Our team responds within one business day."
     buttonText="REQUEST A QUOTE"
-    buttonHref="/contact"
+    buttonHref="/contact/"
   />
 
 </BaseLayout>
@@ -806,7 +805,7 @@ const deliveryFAQ = JSON.stringify({
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.tulipstone.ca" },
-    { "@type": "ListItem", "position": 2, "name": "About", "item": "https://www.tulipstone.ca/about" }
+    { "@type": "ListItem", "position": 2, "name": "About", "item": "https://www.tulipstone.ca/about/" }
   ]
 }
 </script>
